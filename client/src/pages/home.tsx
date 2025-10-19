@@ -485,12 +485,15 @@ export default function Home() {
           <p className="text-xl text-black mb-8">
             Don't let your Bitcoin sit idle. Start earning with GOATUP today and claim your share of the GTP airdrop.
           </p>
-          <button
-            className="bg-black text-[#ffff00] px-12 py-5 text-xl border-[3px] border-[#ffff00] rounded-[50px] font-bold transition-all duration-300 hover:scale-110 hover:shadow-[0_10px_40px_rgba(255,255,0,0.5)] hover:bg-[#ffff00] hover:text-black"
+          <a
+            href="https://goatup.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-black text-[#ffff00] px-12 py-5 text-xl border-[3px] border-[#ffff00] rounded-[50px] font-bold transition-all duration-300 hover:scale-110 hover:shadow-[0_10px_40px_rgba(255,255,0,0.5)] hover:bg-[#ffff00] hover:text-black"
             data-testid="button-cta"
           >
             Launch App
-          </button>
+          </a>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <span className="inline-block bg-black/20 text-black px-4 py-1 rounded-[20px] font-bold" data-testid="badge-cta-mainnet">
               Mainnet Live
