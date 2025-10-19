@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOATUP: Unleashing Bitcoin's True Potential in DeFi</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            padding: 80px 20px 100px;
+            text-align: center;
+            border-bottom: 3px solid #ffff00;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: #ffff00;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(255, 255, 0, 0.3);
+        }
+
+        .hero-logo svg {
+            width: 70px;
+            height: 90px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #ffff00;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 255, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 255, 0, 0.8)); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            border: 2px solid #ffff00;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(255, 255, 0, 0.4);
+            background: #222222;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ffff00;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #ffff00;
+            border-left: 5px solid #ffff00;
+            padding-left: 20px;
+        }
+
+        .chart-container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 2px solid #ffff00;
+        }
+
+        .chart-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #ffff00;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: #1a1a1a;
+            border: 2px solid #333333;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #ffff00;
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.3);
+            background: #222222;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.5em;
+            color: #ffff00;
+            margin-bottom: 15px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 40px 0;
+            border: 2px solid #ffff00;
+        }
+
+        .comparison-table th {
+            background: #ffff00;
+            padding: 20px;
+            text-align: left;
+            color: #000000;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #333333;
+            color: #ffffff;
+        }
+
+        .comparison-table tr:hover {
+            background: #222222;
+        }
+
+        .check {
+            color: #4caf50;
+            font-size: 1.5em;
+        }
+
+        .cross {
+            color: #f44336;
+            font-size: 1.5em;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #ffff00 0%, #ffed4e 100%);
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 80px 0;
+            color: #000000;
+            border: 3px solid #ffff00;
+        }
+
+        .cta-button {
+            background: #000000;
+            color: #ffff00;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border: 3px solid #ffff00;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(255, 255, 0, 0.5);
+            background: #ffff00;
+            color: #000000;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            padding: 30px;
+            background: #1a1a1a;
+            border-left: 3px solid #ffff00;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .timeline-year {
+            color: #ffff00;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .data-point {
+            display: inline-block;
+            background: #ffff00;
+            color: #000000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        p {
+            margin: 20px 0;
+            font-size: 1.1em;
+            color: #cccccc;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-logo">
+            <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                <path d="M103 87 C103 87, 103 300, 103 330 C103 450, 180 520, 200 520 C200 520, 200 87, 200 87 C200 87, 150 87, 130 130 C120 155, 103 200, 103 250 Z" fill="#000000"/>
+                <path d="M297 87 C297 87, 297 300, 297 330 C297 450, 220 520, 200 520 C200 520, 200 87, 200 87 C200 87, 250 87, 270 130 C280 155, 297 200, 297 250 Z" fill="#000000"/>
+            </svg>
+        </div>
+        <h1>GOATUP</h1>
+        <div class="subtitle">Unleashing Bitcoin's True Potential in DeFi</div>
+        <div class="data-point">$1.3T+ Bitcoin Market Cap</div>
+        <div class="data-point">50+ Trading Pairs</div>
+        <div class="data-point">Up to 50x Leverage</div>
+    </div>
+
+    <div class="container">
+        <!-- Key Statistics -->
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-number">$1.3T</div>
+                <div class="stat-label">Bitcoin Market Cap</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">BTC Held Idle</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Supported Assets</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50x</div>
+                <div class="stat-label">Max Leverage</div>
+            </div>
+        </div>
+
+        <!-- The Bitcoin Paradox -->
+        <div class="section">
+            <h2 class="section-title">The Bitcoin Paradox: A $1.3 Trillion Sleeping Giant</h2>
+            <p>For over a decade, Bitcoin has reigned as digital gold—a store of value that commands respect and drives markets. Yet beneath this gleaming success lies a profound irony: the world's most valuable cryptocurrency sits largely dormant, with <span class="data-point">approximately 85%</span> locked away in wallets, generating nothing while the DeFi revolution surges forward.</p>
+
+            <div class="chart-container">
+                <div class="chart-title">Bitcoin vs DeFi Total Value Locked (2020-2024)</div>
+                <canvas id="tvlChart"></canvas>
+            </div>
+
+            <p>Bitcoin holders face an impossible choice—keep their BTC secure but idle, or venture into risky wrapped token solutions that compromise the very principles of decentralization and trustlessness. This paradox has haunted the ecosystem while <span class="data-point">$100B+ in DeFi TVL</span> flows through Ethereum and other chains.</p>
+        </div>
+
+        <!-- Market Opportunity -->
+        <div class="section">
+            <h2 class="section-title">The Untapped Opportunity</h2>
+            
+            <div class="chart-container">
+                <div class="chart-title">Bitcoin Capital Utilization Analysis</div>
+                <canvas id="utilizationChart"></canvas>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">19.6M</div>
+                    <div class="stat-label">BTC in Circulation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">~3M</div>
+                    <div class="stat-label">BTC Actively Traded</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$1.1T+</div>
+                    <div class="stat-label">Idle BTC Value</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">&lt;1%</div>
+                    <div class="stat-label">BTC in DeFi</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GOATUP Solution -->
+        <div class="section">
+            <h2 class="section-title">Enter GOATUP: Where Bitcoin Becomes Productive Capital</h2>
+            <p>GOATUP represents a fundamental shift in how we think about Bitcoin in the DeFi landscape. Built as the first native perpetual decentralized exchange on GOAT Network, GOATUP solves Bitcoin's productivity problem through an elegant innovation: <strong>lossless collateral</strong>.</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-title">Native BTC Collateral</div>
+                    <p>No wrapping, no intermediaries. Your Bitcoin remains your Bitcoin while working as productive capital.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">ZK Rollup Technology</div>
+                    <p>Bitcoin-native Layer 2 scalability with zero-knowledge proofs for security and privacy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-title">Full Price Exposure</div>
+                    <p>Maintain 100% exposure to Bitcoin price movements while accessing DeFi opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💹</div>
+                    <div class="feature-title">50+ Asset Trading</div>
+                    <p>Trade BTC, ETH, SOL, BNB, and dozens more with up to 50x leverage.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <div class="feature-title">Zero Impermanent Loss</div>
+                    <p>Single-asset liquidity provision eliminates the notorious impermanent loss problem.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-title">Ultra-Low Fees</div>
+                    <p>Minimal swap fees and price impact even on larger trades.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="section">
+            <h2 class="section-title">GOATUP vs Traditional Solutions</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>GOATUP</th>
+                        <th>Wrapped BTC</th>
+                        <th>Custodial Solutions</th>
+                        <th>Traditional Exchanges</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Native BTC</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                    </tr>
+                    <tr>
+                        <td>Trustless</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                    </tr>
+                    <tr>
+                        <td>No Wrapping Required</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Full Price Exposure</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>DeFi Integration</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                    </tr>
+                    <tr>
+                        <td>Leverage Up to 50x</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Zero Impermanent Loss</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td>N/A</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>Self-Custody</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="section">
+            <h2 class="section-title">Platform Performance & Efficiency</h2>
+            
+            <div class="chart-container">
+                <div class="chart-title">Fee Comparison: GOATUP vs Competitors</div>
+                <canvas id="feeChart"></canvas>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">0.05%</div>
+                    <div class="stat-label">Trading Fee</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">&lt;1s</div>
+                    <div class="stat-label">Transaction Speed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$0.01</div>
+                    <div class="stat-label">Avg Gas Cost</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leverage & Risk Management -->
+        <div class="section">
+            <h2 class="section-title">Sophisticated Risk Management</h2>
+            
+            <div class="chart-container">
+                <div class="chart-title">Leverage Options & Liquidation Thresholds</div>
+                <canvas id="leverageChart"></canvas>
+            </div>
+
+            <p>GOATUP offers leverage up to <span class="data-point">50x</span> with intelligent risk management systems. Cross-margin trading support allows experienced traders to optimize capital efficiency while automated liquidation protection safeguards all participants.</p>
+        </div>
+
+        <!-- Ecosystem Growth -->
+        <div class="section">
+            <h2 class="section-title">The GOAT Network Ecosystem Growth</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 1: Foundation (Q4 2024)</div>
+                    <p>Launch of GOAT Network with ZK Rollup infrastructure. Initial GOATUP deployment with core trading features and Bitcoin bridge integration.</p>
+                    <div class="data-point">Target: 10,000+ Users</div>
+                    <div class="data-point">$100M+ TVL</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 2: Expansion (Q1-Q2 2025)</div>
+                    <p>GTP token launch and airdrop distribution. Enhanced liquidity mining programs and integration of additional DeFi protocols.</p>
+                    <div class="data-point">Target: 50,000+ Users</div>
+                    <div class="data-point">$500M+ TVL</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 3: Maturation (Q3-Q4 2025)</div>
+                    <p>Advanced financial products including options and structured products. Cross-chain expansion and institutional partnerships.</p>
+                    <div class="data-point">Target: 200,000+ Users</div>
+                    <div class="data-point">$2B+ TVL</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Impact Projection -->
+        <div class="section">
+            <h2 class="section-title">Projected Market Impact</h2>
+            
+            <div class="chart-container">
+                <div class="chart-title">Bitcoin DeFi Growth Projection (2025-2027)</div>
+                <canvas id="projectionChart"></canvas>
+            </div>
+
+            <p>If just <span class="data-point">5%</span> of idle Bitcoin enters DeFi through platforms like GOATUP, it would represent <span class="data-point">$55+ billion</span> in new capital—more than doubling current DeFi TVL across all chains.</p>
+        </div>
+
+        <!-- GTP Airdrop -->
+        <div class="section">
+            <h2 class="section-title">The GTP Airdrop: Rewarding the Pioneers</h2>
+            
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1B</div>
+                    <div class="stat-label">Total GTP Supply</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15%</div>
+                    <div class="stat-label">Airdrop Allocation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">150M</div>
+                    <div class="stat-label">GTP for Early Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Points</div>
+                    <div class="stat-label">Based on Activity</div>
+                </div>
+            </div>
+
+            <p>Early users who trade, provide liquidity, and engage with the platform accumulate points that translate directly into GTP token allocation. These pioneers aren't just beta testers—they're establishing the foundations of what Bitcoin DeFi can become.</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-title">Trading Volume</div>
+                    <p>Earn 1 point per $100 in trading volume. Higher leverage multiplies your points.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">Liquidity Provision</div>
+                    <p>Earn 2 points per $100 TVL per day. Sustained liquidity earns bonus multipliers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-title">Referral Rewards</div>
+                    <p>Earn 10% of referred users' points. Build your network, multiply your rewards.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2 style="font-size: 2.5em; margin-bottom: 20px;">Your Bitcoin, Amplified</h2>
+            <p style="font-size: 1.3em; color: #000; margin-bottom: 30px;">The fundamental proposition of GOATUP is elegantly simple: your Bitcoin should work as hard as you do. Not through risky schemes, not through trusted intermediaries, but through trustless, transparent, native infrastructure.</p>
+            <div class="data-point" style="background: rgba(0,0,0,0.2);">Mainnet Live</div>
+            <div class="data-point" style="background: rgba(0,0,0,0.2);">GTP Airdrop Active</div>
+            <div class="data-point" style="background: rgba(0,0,0,0.2);">50+ Assets Available</div>
+            <button class="cta-button">Start Trading on GOATUP</button>
+        </div>
+
+        <!-- Final Vision -->
+        <div class="section">
+            <h2 class="section-title">The Bigger Vision: Bitcoin's DeFi Future</h2>
+            <p>For years, Bitcoin maximalists and DeFi enthusiasts have existed in separate camps. GOATUP represents the convergence of these philosophies—a platform that refuses to compromise Bitcoin's core principles while delivering the functionality that makes DeFi compelling.</p>
+
+            <div class="chart-container">
+                <div class="chart-title">The Convergence: Bitcoin Security Meets DeFi Innovation</div>
+                <canvas id="convergenceChart"></canvas>
+            </div>
+
+            <p>If Bitcoin can be productive capital without sacrificing its native properties, the entire calculus of crypto markets changes. <span class="data-point">Trillions of dollars</span> in value that currently sits idle could flow into productive use. The Bitcoin economy transforms from a pure store-of-value paradigm into something far more dynamic and valuable.</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$1.3T</div>
+                    <div class="stat-label">Current BTC Market Cap</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$13T+</div>
+                    <div class="stat-label">Projected by 2030</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20-30%</div>
+                    <div class="stat-label">Potential DeFi Participation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$2.6T+</div>
+                    <div class="stat-label">Bitcoin DeFi Opportunity</div>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 1.3em; margin-top: 60px; color: #ffd700;">Welcome to GOATUP. Welcome to the future of Bitcoin DeFi.</p>
+        </div>
+    </div>
+
+    <script>
+        // Color scheme - GOATUP branding
+        const primaryYellow = '#ffff00';
+        const secondaryYellow = '#ffed4e';
+        const black = '#000000';
+        const darkGray = '#1a1a1a';
+        const lightGray = '#cccccc';
+        const gridColor = '#333333';
+        const greenAccent = '#4caf50';
+        const redAccent = '#ff3333';
+
+        // TVL Chart
+        const tvlCtx = document.getElementById('tvlChart').getContext('2d');
+        new Chart(tvlCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025 (Proj)'],
+                datasets: [{
+                    label: 'Bitcoin Market Cap ($T)',
+                    data: [0.54, 1.1, 0.38, 0.85, 1.3, 1.8],
+                    borderColor: primaryYellow,
+                    backgroundColor: 'rgba(255, 255, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 3
+                }, {
+                    label: 'DeFi TVL (All Chains) ($B)',
+                    data: [15, 180, 50, 90, 110, 150],
+                    borderColor: lightGray,
+                    backgroundColor: 'rgba(204, 204, 204, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }, {
+                    label: 'Bitcoin in DeFi ($B)',
+                    data: [0.1, 2, 1, 3, 5, 55],
+                    borderColor: greenAccent,
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff', font: { size: 13 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    },
+                    x: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    }
+                }
+            }
+        });
+
+        // Utilization Chart
+        const utilCtx = document.getElementById('utilizationChart').getContext('2d');
+        new Chart(utilCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Idle/HODL (85%)', 'Active Trading (14%)', 'DeFi (<1%)'],
+                datasets: [{
+                    data: [85, 14, 1],
+                    backgroundColor: [
+                        '#666666',
+                        lightGray,
+                        primaryYellow
+                    ],
+                    borderColor: [
+                        '#888888',
+                        '#ffffff',
+                        primaryYellow
+                    ],
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff', font: { size: 14 } }
+                    }
+                }
+            }
+        });
+
+        // Fee Comparison Chart
+        const feeCtx = document.getElementById('feeChart').getContext('2d');
+        new Chart(feeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['GOATUP', 'Uniswap', 'dYdX', 'Binance CEX', 'Traditional Brokers'],
+                datasets: [{
+                    label: 'Trading Fee (%)',
+                    data: [0.05, 0.3, 0.15, 0.1, 0.5],
+                    backgroundColor: [
+                        primaryYellow,
+                        '#666666',
+                        '#666666',
+                        '#666666',
+                        '#666666'
+                    ],
+                    borderColor: [
+                        primaryYellow,
+                        '#888888',
+                        '#888888',
+                        '#888888',
+                        '#888888'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff' }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray },
+                        beginAtZero: true
+                    },
+                    x: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    }
+                }
+            }
+        });
+
+        // Leverage Chart
+        const levCtx = document.getElementById('leverageChart').getContext('2d');
+        new Chart(levCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2x', '5x', '10x', '20x', '30x', '50x'],
+                datasets: [{
+                    label: 'Liquidation Threshold (%)',
+                    data: [45, 18, 9, 4.5, 3, 1.8],
+                    backgroundColor: primaryYellow,
+                    borderColor: secondaryYellow,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff' }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    },
+                    x: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    }
+                }
+            }
+        });
+
+        // Projection Chart
+        const projCtx = document.getElementById('projectionChart').getContext('2d');
+        new Chart(projCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026', 'Q1 2027'],
+                datasets: [{
+                    label: 'Conservative Scenario ($B)',
+                    data: [5, 8, 12, 18, 25, 35, 45, 60, 75],
+                    borderColor: '#666666',
+                    backgroundColor: 'rgba(102, 102, 102, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }, {
+                    label: 'Base Scenario ($B)',
+                    data: [5, 12, 22, 35, 55, 80, 110, 145, 180],
+                    borderColor: primaryYellow,
+                    backgroundColor: 'rgba(255, 255, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 3
+                }, {
+                    label: 'Optimistic Scenario ($B)',
+                    data: [5, 18, 40, 70, 120, 180, 250, 330, 420],
+                    borderColor: greenAccent,
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff' }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    },
+                    x: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray }
+                    }
+                }
+            }
+        });
+
+        // Convergence Chart
+        const convCtx = document.getElementById('convergenceChart').getContext('2d');
+        new Chart(convCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Security', 'Decentralization', 'Capital Efficiency', 'Scalability', 'Innovation', 'Accessibility'],
+                datasets: [{
+                    label: 'Traditional Bitcoin',
+                    data: [95, 90, 20, 40, 30, 70],
+                    borderColor: '#666666',
+                    backgroundColor: 'rgba(102, 102, 102, 0.2)',
+                    borderWidth: 2
+                }, {
+                    label: 'Traditional DeFi',
+                    data: [60, 70, 85, 80, 90, 75],
+                    borderColor: lightGray,
+                    backgroundColor: 'rgba(204, 204, 204, 0.2)',
+                    borderWidth: 2
+                }, {
+                    label: 'GOATUP Solution',
+                    data: [92, 88, 90, 85, 88, 85],
+                    borderColor: primaryYellow,
+                    backgroundColor: 'rgba(255, 255, 0, 0.2)',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#ffffff' }
+                    }
+                },
+                scales: {
+                    r: {
+                        grid: { color: gridColor },
+                        ticks: { color: lightGray, backdropColor: 'transparent' },
+                        pointLabels: { color: primaryYellow, font: { size: 12 } }
+                    }
+                }
+            }
+        });
+    </script> 200, 0.3)',
+                        btcColor,
+                        goldColor
+                    ],
+                    borderColor: [
+                        'rgba(200, 200, 200, 0.8)',
+                        btcColor,
+                        goldColor
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#e0e0e0', font: { size: 14 } }
+                    }
+                }
+            }
+        });
+
+        // Fee Comparison Chart
+        const feeCtx = document.getElementById('feeChart').getContext('2d');
+        new Chart(feeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['GOATUP', 'Uniswap', 'dYdX', 'Binance CEX', 'Traditional Brokers'],
+                datasets: [{
+                    label: 'Trading
